@@ -149,4 +149,35 @@ Fingerprint: \textbf{000100010}
 
 \subsection*{b)}
 
+\begin{enumerate}
+    \item First write down the required fingerprint in Tape 2, we do this backwards so we start on $b_1$ naturally
+    \item Our function that consists of 4 states reads a unary string and each loop iteration checks the parity of the number of uncrossed 1's. If we are even we know our binary representation of that number does not end in a 1 and similarly if it is odd we know the least significant bit is 1. On each loop we are essentially reading the last bit and performing a right bitshift of 1.
+    \item Every time we see an Odd number we flip our current $b_i$. Suppose we have $b_i = 1$, that means we need an odd number of 1's and if $b_i = 0$ that means we need an even number of 1's. This means for an $n_i$ to satisfy $b_i$, after our function finishes we are always left with $b_i = 0$
+    \item Thus for a satisfying input, each $n_i$ must transform $b_i$ to 0 through the function.
+\end{enumerate}
+
+\subsection*{c)}
+
+\begin{itemize}
+    \item Writing the fingerprint takes 9 steps, $O(1)$
+    \item $n_i$ takes $O(\log n_i)$ passes as the number of uncrossed 1's halfs each time. Each pass travels forwards and backwards $n_i$ symbols so each $n_i$ takes $O(n_i \log n_i)$
+    \item Our runtime is dominated by the function so the algorithm runs in $O(n \log n)$ where n is the max of all $n_i$ since $O(n_1 \log n_1 + n_2 \log n_2 + ...) = O(n \log n)$
+\end{itemize}
+
+% ================================================
+\section{2}
+
+Public Key: $(10000121900243302965827, 65537)$, $n = 10000121900243302965827$, $e = 65537$
+Ciphertext: $6766138724846609572196$
+
+Since $n \approx 10^{22}$ a brute force factorisation runs a for loop from $0...10^{11}$, with each operation being about 1ns, worst case the loop it self runs in 100 seconds with a simple mod operation as the body, brute force is a suitable solution.
+
+Once we have $p$ and $q$ the factorisation of $n$, we can compute $\phi(n) = (p - 1)(q - 1)$ and the inverse of $e \bmod \phi = d$.
+
+To decrypt our message we raise our ciphertext to the power of d mod n such that: $m = c^d \bmod n$
+
+We then run the python decoder on m and I get the message: \textbf{Pneuli}
+
+\section{3}
+
 \end{document}
